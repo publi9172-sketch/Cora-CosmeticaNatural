@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CORA | Estética Natural</title>
-    <!-- Fuentes de Google -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <title>CORA | Diseño Web & Community Manager</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --rosa-pastel: #f7e1d7;
-            --verde-menta: #e8f0ec;
-            --crema-base: #faf7f2;
-            --texto-oscuro: #4a4238;
-            --detalles-rosa: #e5b3a3;
-            --blanco: #ffffff;
+            --bg-dark: #0f1026;
+            --bg-card: #181a38;
+            --primary-grad: linear-gradient(135deg, #7928ca 0%, #ff0080 100%);
+            --accent-grad: linear-gradient(135deg, #00dfd8 0%, #007cf0 100%);
+            --text-main: #ffffff;
+            --text-muted: #a0a5c0;
             --whatsapp-color: #25d366;
         }
 
@@ -25,42 +25,43 @@
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--crema-base);
-            color: var(--texto-oscuro);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             line-height: 1.6;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
         }
 
         /* Navegación */
         nav {
-            background-color: var(--blanco);
-            padding: 1.5rem 5%;
+            background: rgba(15, 16, 38, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1.2rem 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .logo {
             font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            color: var(--texto-oscuro);
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .logo span {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             display: block;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 300;
-            letter-spacing: 1px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            -webkit-text-fill-color: initial;
+            font-weight: 600;
         }
 
         .nav-links {
@@ -71,150 +72,166 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--texto-oscuro);
+            color: var(--text-main);
             font-size: 0.95rem;
+            font-weight: 600;
             transition: color 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--detalles-rosa);
+            color: #ff0080;
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, var(--rosa-pastel) 0%, var(--verde-menta) 100%);
-            padding: 5rem 5%;
+            padding: 6rem 8% 4rem;
             text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: var(--primary-grad);
+            filter: blur(140px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 0, 128, 0.15);
+            color: #ff4da6;
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 0, 128, 0.3);
         }
 
         .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 span {
+            background: var(--primary-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-            font-weight: 300;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
         }
 
         .btn {
             display: inline-block;
-            background-color: var(--texto-oscuro);
-            color: var(--blanco);
-            padding: 0.8rem 2rem;
+            background: var(--primary-grad);
+            color: #ffffff;
+            padding: 0.9rem 2.2rem;
             border-radius: 30px;
             text-decoration: none;
-            font-size: 0.9rem;
-            transition: transform 0.3s, background-color 0.3s;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px rgba(255, 0, 128, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .btn:hover {
-            background-color: var(--detalles-rosa);
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 0, 128, 0.5);
         }
 
-        /* Secciones generales */
+        /* Servicios */
         section {
-            padding: 4rem 5%;
+            padding: 5rem 8%;
         }
 
         .titulo-seccion {
             text-align: center;
-            font-size: 2.2rem;
-            margin-bottom: 2.5rem;
-            position: relative;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
         }
 
-        .titulo-seccion::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 2px;
-            background-color: var(--detalles-rosa);
-            margin: 0.5rem auto 0;
+        .titulo-seccion span {
+            background: var(--accent-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* Beneficios y Trayectoria */
-        .beneficios-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            text-align: center;
-        }
-
-        .card-beneficio {
-            background-color: var(--blanco);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
-        }
-
-        .card-beneficio h3 {
-            margin-bottom: 0.8rem;
-            color: var(--texto-oscuro);
-        }
-
-        /* Productos CORA */
-        .productos-grid {
+        .grid-servicios {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
         }
 
-        .producto-card {
-            background-color: var(--blanco);
-            border-radius: 15px;
+        .card-servicio {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.2rem;
+            transition: transform 0.3s, border-color 0.3s;
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-            text-align: center;
-            padding-bottom: 1.5rem;
         }
 
-        .producto-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
+        .card-servicio:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 128, 0.4);
         }
 
-        .producto-card h3 {
-            margin: 1rem 0 0.5rem;
-        }
-
-        .precio-oferta {
-            color: var(--detalles-rosa);
-            font-weight: 600;
-            font-size: 1.1rem;
+        .card-servicio .icono {
+            font-size: 2.5rem;
             margin-bottom: 1rem;
         }
 
-        /* Galería de Resultados */
-        .galeria-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
+        .card-servicio h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
         }
 
-        .galeria-grid img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 10px;
-            transition: transform 0.3s;
+        .card-servicio p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
         }
 
-        .galeria-grid img:hover {
-            transform: scale(1.03);
-        }
-
-        /* Banner Ofertas */
-        .banner-ofertas {
-            background-color: var(--verde-menta);
-            border-radius: 20px;
-            padding: 3rem;
+        /* Banner Promocional */
+        .banner-impulso {
+            background: linear-gradient(135deg, rgba(121, 40, 202, 0.2) 0%, rgba(0, 223, 216, 0.2) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 3.5rem 2rem;
             text-align: center;
-            margin: 2rem 5%;
+            margin: 2rem 8%;
+            backdrop-filter: blur(10px);
+        }
+
+        .banner-impulso h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .banner-impulso p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.8rem;
         }
 
         /* Botón Flotante de WhatsApp */
@@ -229,17 +246,18 @@
             border-radius: 50px;
             text-align: center;
             font-size: 30px;
-            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
             z-index: 1000;
             display: flex;
             align-items: center;
             justify-content: center;
             text-decoration: none;
-            transition: transform 0.3s;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .whatsapp-float:hover {
             transform: scale(1.1);
+            box-shadow: 0 15px 25px rgba(37, 211, 102, 0.6);
         }
 
         .whatsapp-icon {
@@ -250,11 +268,12 @@
 
         /* Footer */
         footer {
-            background-color: var(--blanco);
+            background: #090a19;
             text-align: center;
             padding: 2rem;
             font-size: 0.85rem;
-            border-top: 1px solid #eee;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         /* Responsivo */
@@ -270,95 +289,58 @@
     <nav>
         <div class="logo">
             CORA
-            <span>ESTÉTICA NATURAL</span>
+            <span>ESTUDIO DIGITAL</span>
         </div>
         <ul class="nav-links">
-            <li><a href="#nosotros">Nosotros</a></li>
-            <li><a href="#productos">Productos</a></li>
-            <li><a href="#resultados">Resultados</a></li>
-            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#beneficios">¿Por qué CORA?</a></li>
+            <li><a href="https://wa.me/5491176809475?text=Hola!%20Quiero%20consultar%20por%20sus%20servicios%20digitales" target="_blank">Contacto</a></li>
         </ul>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero">
-        <h1>Tu piel, en su versión más pura</h1>
-        <p>Cosmética natural diseñada para devolver la luminosidad y frescura original a tu piel, sin ingredientes tóxicos.</p>
-        <a href="https://wa.me/5491176809582?text=Hola!%20Quiero%20más%20información%20sobre%20los%20productos%20CORA" target="_blank" class="btn">Consultar por WhatsApp</a>
+        <div class="badge">🚀 Impulsá tu Marca</div>
+        <h1>Diseño Web Moderno y <span>Manejo de Redes</span> Impactante</h1>
+        <p>Creamos páginas web atrapantes y gestionamos tus redes sociales para que consigas más clientes y destaques de la competencia.</p>
+        <a href="https://wa.me/5491176809475?text=Hola!%20Quiero%20asesoramiento%20para%20mi%20marca" target="_blank" class="btn">Pedir Asesoramiento Gratis</a>
     </header>
 
-    <!-- Beneficios & Trayectoria -->
-    <section id="nosotros">
-        <h2 class="titulo-seccion">Por qué elegir CORA</h2>
-        <div class="beneficios-grid">
-            <div class="card-beneficio">
-                <h3>🐰 100% Cruelty Free</h3>
-                <p>Amamos la naturaleza. Ninguno de nuestros productos ni ingredientes son probados en animales.</p>
-            </div>
-            <div class="card-beneficio">
-                <h3>✨ +5 Años de Trayectoria</h3>
-                <p>Años cuidando la salud cutánea de nuestras clientas con fórmulas botánicas efectivas y seguras.</p>
-            </div>
-            <div class="card-beneficio">
-                <h3>🌱 Piel Sana y Luminosa</h3>
-                <p>Aprovechamos las propiedades de los aceites vegetales y extractos puros para potenciar tu brillo natural.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Productos de la Marca CORA -->
-    <section id="productos">
-        <h2 class="titulo-seccion">Línea de Productos CORA</h2>
-        <div class="productos-grid">
+    <!-- Servicios -->
+    <section id="servicios">
+        <h2 class="titulo-seccion">Nuestros <span>Servicios</span></h2>
+        <div class="grid-servicios">
             
-            <div class="producto-card">
-                <img src="https://images.unsplash.com/photo-1608248597261-00d8324f603c?auto=format&fit=crop&w=500&q=80" alt="Crema Hidratante CORA">
-                <h3>Crema Hidratante</h3>
-                <p>Con extracto de manzanilla y aceite de jojoba para máxima suavidad.</p>
-                <p class="precio-oferta">En oferta especial</p>
-                <a href="https://wa.me/5491176809582?text=Hola!%20Me%20interesa%20la%20Crema%20Hidratante" target="_blank" class="btn">Pedir por WhatsApp</a>
+            <div class="card-servicio">
+                <div class="icono">💻</div>
+                <h3>Diseño Web Profesional</h3>
+                <p>Páginas web modernas, rápidas y adaptadas a celulares. Diseñadas estratégicamente para convertir visitantes en clientes reales.</p>
             </div>
 
-            <div class="producto-card">
-                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=500&q=80" alt="Contorno de Ojos CORA">
-                <h3>Contorno de Ojos</h3>
-                <p>Reduce líneas de expresión y descongestiona la mirada naturalmente.</p>
-                <p class="precio-oferta">15% OFF esta semana</p>
-                <a href="https://wa.me/5491176809582?text=Hola!%20Me%20interesa%20el%20Contorno%20de%20Ojos" target="_blank" class="btn">Pedir por WhatsApp</a>
+            <div class="card-servicio">
+                <div class="icono">📱</div>
+                <h3>Community Manager</h3>
+                <p>Gestión integral de tu perfil en Instagram y Facebook. Creamos contenido estético, profesional y alineado a tus objetivos.</p>
             </div>
 
-            <div class="producto-card">
-                <img src="https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?auto=format&fit=crop&w=500&q=80" alt="Bálsamo Labial CORA">
-                <h3>Bálsamo Labial</h3>
-                <p>Manteca de karité y cera vegetal para una hidratación profunda y duradera.</p>
-                <p class="precio-oferta">Pack trío disponible</p>
-                <a href="https://wa.me/5491176809582?text=Hola!%20Me%20interesa%20el%20Bálsamo%20Labial" target="_blank" class="btn">Pedir por WhatsApp</a>
+            <div class="card-servicio">
+                <div class="icono">🎯</div>
+                <h3>Estrategia & Redes</h3>
+                <p>Análisis de tu audiencia, calendario de publicaciones, redacción persuasiva y estrategias para aumentar tu interacción.</p>
             </div>
 
         </div>
     </section>
 
-    <!-- Galería de Trabajo y Pieles Luminosas -->
-    <section id="resultados">
-        <h2 class="titulo-seccion">Resultados en la Piel</h2>
-        <div class="galeria-grid">
-            <img src="https://images.unsplash.com/photo-1512290900676-26c2762d85bc?auto=format&fit=crop&w=400&q=80" alt="Piel luminosa y cuidada">
-            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=400&q=80" alt="Tratamiento facial natural">
-            <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=400&q=80" alt="Rostro radiante y sano">
-            <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80" alt="Cuidados de estética natural">
-        </div>
-    </section>
-
-    <!-- Banner Ofertas Especiales -->
-    <div class="banner-ofertas" id="ofertas">
-        <h2>Packs Nutritivos en Oferta</h2>
-        <p>Aprovecha un 20% de descuento al llevar la rutina completa: Crema + Contorno + Bálsamo.</p>
-        <br>
-        <a href="https://wa.me/5491176809582?text=Hola!%20Quiero%20aprovechar%20la%20oferta%20del%20Combo%20CORA" target="_blank" class="btn">Comprar Combo CORA</a>
+    <!-- Banner Promocional -->
+    <div class="banner-impulso">
+        <h2>¿Listo para llevar tu negocio al siguiente nivel?</h2>
+        <p>Hablemos por WhatsApp y armemos un plan a la medida de tu presupuesto y objetivos.</p>
+        <a href="https://wa.me/5491176809475?text=Hola!%20Quiero%20un%20presupuesto%20para%20mi%20negocio" target="_blank" class="btn">Hablar con un Especialista</a>
     </div>
 
     <!-- Botón Flotante de WhatsApp -->
-    <a href="https://wa.me/5491176809582?text=Hola!%20Quiero%20consultar%20por%20los%20productos%20de%20CORA" class="whatsapp-float" target="_blank" aria-label="Contacto por WhatsApp">
+    <a href="https://wa.me/5491176809475?text=Hola!%20Quiero%20consultar%20por%20los%20servicios%20de%20CORA" class="whatsapp-float" target="_blank" aria-label="Contacto por WhatsApp">
         <svg class="whatsapp-icon" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
         </svg>
@@ -366,8 +348,8 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 CORA Estética Natural. Cosmética ética y consciente.</p>
-        <p>Contacto WhatsApp: +54 9 11 7680-9582</p>
+        <p>© 2026 CORA Estudio Digital. Todos los derechos reservados.</p>
+        <p>Contacto directo por WhatsApp: +54 9 11 7680-9475</p>
     </footer>
 
 </body>
